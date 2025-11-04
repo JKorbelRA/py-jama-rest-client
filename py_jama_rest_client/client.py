@@ -588,7 +588,7 @@ class JamaClient:
         """
         resource_path = 'relationships'
         params = {'project': project_id}
-        relationship_data = self.__get_all(resource_path, params=params,
+        relationship_data = self.__get_all_last_id(resource_path, params=params,
                                            allowed_results_per_page=allowed_results_per_page)
         return relationship_data
 
@@ -1433,12 +1433,65 @@ class JamaClient:
 
         return data
 
+
+    def __get_all_last_id(self, resource, params=None, allowed_results_per_page=__allowed_results_per_page, **kwargs):
+        """This method will get all of the resources specified by the resource parameter, if an id or some other
+        parameter is required for the resource, include it in the params parameter.
+        Returns a single JSON array with all of the retrieved items."""
+
+        if allowed_results_per_page < 1 or allowed_results_per_page > 50:
+            raise ValueError("Allowed results per page must be between 1 and 50")
+
+        total_results = float("inf")
+
+        data = []
+        last_id = 1
+        start_at = 0
+        while len(data) < total_results:
+            page_response = self.__get_page_last_id(resource, start_at, last_id, params=params, **kwargs)
+            page_json = page_response.json()
+
+            page_info = page_json['meta']['pageInfo']
+            total_results = page_info.get('totalResults')
+            page_data = page_json.get('data')
+            if len(page_data) > 0:
+                last_id = page_data[-1]['id']
+            else:
+                break
+
+            data.extend(page_data)
+            start_at = len(data)
+
+        return data
+
     def __get_page(self, resource, start_at, params=None,  allowed_results_per_page=__allowed_results_per_page,  **kwargs):
         """This method will return one page of results from the specified resource type.
         Pass any needed parameters along
         The response object will be returned"""
         parameters = {
             'startAt': start_at,
+            'maxResults': allowed_results_per_page
+        }
+
+        if params is not None:
+            for k, v in params.items():
+                parameters[k] = v
+
+        try:
+            response = self.__core.get(resource, params=parameters, **kwargs)
+        except CoreException as err:
+            py_jama_rest_client_logger.error(err)
+            raise APIException(str(err))
+        JamaClient.__handle_response_status(response)
+        return response
+
+    def __get_page_last_id(self, resource, start_at, last_id, params=None,  allowed_results_per_page=__allowed_results_per_page,  **kwargs):
+        """This method will return one page of results from the specified resource type.
+        Pass any needed parameters along
+        The response object will be returned"""
+        parameters = {
+            "startAt": start_at,
+            'lastId': last_id,
             'maxResults': allowed_results_per_page
         }
 
