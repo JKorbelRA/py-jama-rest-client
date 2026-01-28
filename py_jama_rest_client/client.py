@@ -11,7 +11,7 @@ class APIException(Exception):
     """This is the base class for all exceptions raised by the JamaClient"""
 
     def __init__(self, message, status_code=None, reason=None):
-        super(APIException, self).__init__(message)
+        super().__init__(message)
         self.status_code = status_code
         self.reason = reason
 
@@ -72,8 +72,8 @@ class JamaClient:
             raise APIException(str(err))
 
         # Log client creation
-        py_jama_rest_client_logger.info('Created a new JamaClient instance. Domain: {} '
-                                        'Connecting via Oauth: {}'.format(host_domain, oauth))
+        py_jama_rest_client_logger.info(f'Created a new JamaClient instance. Domain: {host_domain} '
+                                        f'Connecting via Oauth: {oauth}')
 
     def get_available_endpoints(self):
         """
@@ -415,57 +415,6 @@ class JamaClient:
         JamaClient.__handle_response_status(response)
         return response.json()['data']
 
-    def get_item_versions(self, item_id):
-        """
-        Get all versions for the item with the specified ID
-
-        Args:
-            item_id: the item id of the item to fetch
-
-        Returns: JSON array with all versions for the item
-        """
-        resource_path = f'items/{item_id}/versions'
-        versions = self.__get_all(resource_path)
-        return versions
-
-    def get_item_version(self, item_id, version_num):
-        """
-        Get the numbered version for the item with the specified ID
-
-        Args:
-            item_id: the item id of the item to fetch
-            version_num: the version number for the item
-
-        Returns: a dictionary object representing the numbered version
-        """
-        resource_path = f'items/{item_id}/versions/{version_num}'
-        try:
-            response = self.__core.get(resource_path)
-        except CoreException as err:
-            py_jama_rest_client_logger.error(err)
-            raise APIException(str(err))
-        JamaClient.__handle_response_status(response)
-        return response.json()['data']
-
-    def get_versioned_item(self, item_id, version_num):
-        """
-        Get the snapshot of the item at the specified version
-
-        Args:
-            item_id: the item id of the item to fetch
-            version_num: the version number for the item
-
-        Returns: a dictionary object representing the versioned item
-        """
-        resource_path = f'items/{item_id}/versions/{version_num}/versioneditem'
-        try:
-            response = self.__core.get(resource_path)
-        except CoreException as err:
-            py_jama_rest_client_logger.error(err)
-            raise APIException(str(err))
-        JamaClient.__handle_response_status(response)
-        return response.json()['data']
-
     def get_item_versions(self, item_id, allowed_results_per_page=__allowed_results_per_page):
         """
         Get all versions for the item with the specified ID
@@ -642,34 +591,18 @@ class JamaClient:
         resource_path = 'abstractitems'
 
         # Add each parameter that is not null to the request.
-        params = {}
-
-        if project is not None:
-            params['project'] = project
-
-        if item_type is not None:
-            params['itemType'] = item_type
-
-        if document_key is not None:
-            params['documentKey'] = document_key
-
-        if release is not None:
-            params['release'] = release
-
-        if created_date is not None:
-            params['createdDate'] = created_date
-
-        if modified_date is not None:
-            params['modifiedDate'] = modified_date
-
-        if last_activity_date is not None:
-            params['lastActivityDate'] = last_activity_date
-
-        if contains is not None:
-            params['contains'] = contains
-
-        if sort_by is not None:
-            params['sortBy'] = sort_by
+        param_mapping = {
+            'project': project,
+            'itemType': item_type,
+            'documentKey': document_key,
+            'release': release,
+            'createdDate': created_date,
+            'modifiedDate': modified_date,
+            'lastActivityDate': last_activity_date,
+            'contains': contains,
+            'sortBy': sort_by
+        }
+        params = {k: v for k, v in param_mapping.items() if v is not None}
 
         abstract_items = self.__get_all(resource_path, params=params)
         return abstract_items
@@ -1391,7 +1324,6 @@ class JamaClient:
         except CoreException as err:
             py_jama_rest_client_logger.error(err)
             raise APIException(str(err))
-            raise APIException
         return self.__handle_response_status(response)
 
     def put_user_active(self, user_id, is_active):
@@ -1436,7 +1368,6 @@ class JamaClient:
             raise ValueError("Allowed results per page must be between 1 and 50")
 
         start_index = 0
-        allowed_results_per_page = 20
         total_results = float("inf")
 
         data = []
@@ -1490,12 +1421,9 @@ class JamaClient:
         The response object will be returned"""
         parameters = {
             'startAt': start_at,
-            'maxResults': allowed_results_per_page
+            'maxResults': allowed_results_per_page,
+            **(params or {})
         }
-
-        if params is not None:
-            for k, v in params.items():
-                parameters[k] = v
 
         try:
             response = self.__core.get(resource, params=parameters, **kwargs)
@@ -1510,14 +1438,11 @@ class JamaClient:
         Pass any needed parameters along
         The response object will be returned"""
         parameters = {
-            "startAt": start_at,
+            'startAt': start_at,
             'lastId': last_id,
-            'maxResults': allowed_results_per_page
+            'maxResults': allowed_results_per_page,
+            **(params or {})
         }
-
-        if params is not None:
-            for k, v in params.items():
-                parameters[k] = v
 
         try:
             response = self.__core.get(resource, params=parameters, **kwargs)
@@ -1550,8 +1475,7 @@ class JamaClient:
                 pass
 
             # Log the error
-            py_jama_rest_client_logger.error('API Client Error. Status: {} Message: {}'.format(status,
-                                                                                               response_message))
+            py_jama_rest_client_logger.error(f'API Client Error. Status: {status} Message: {response_message}')
 
             if response_message is not None and "already exists" in response_message:
                 raise AlreadyExistsException("Entity already exists.",
@@ -1559,8 +1483,8 @@ class JamaClient:
                                              reason=response_message)
 
             if status == 401:
-                raise UnauthorizedException("Unauthorized: check credentials and permissions.  "
-                                            "API response message {}".format(response_message),
+                raise UnauthorizedException(f"Unauthorized: check credentials and permissions.  "
+                                            f"API response message {response_message}",
                                             status_code=status,
                                             reason=response_message)
 
@@ -1575,8 +1499,8 @@ class JamaClient:
                                                status_code=status,
                                                reason=response_message)
 
-            raise APIClientException("{} {} Client Error.  Bad Request.  "
-                                     "API response message: {}".format(status, response.reason, response_message),
+            raise APIClientException(f"{status} {response.reason} Client Error.  Bad Request.  "
+                                     f"API response message: {response_message}",
                                      status_code=status,
                                      reason=response_message)
 
@@ -1584,14 +1508,14 @@ class JamaClient:
             """These are server errors and network errors."""
 
             # Log The Error
-            py_jama_rest_client_logger.error('{} Server error. {}'.format(status, response.reason))
-            raise APIServerException("{} Server Error.".format(status),
+            py_jama_rest_client_logger.error(f'{status} Server error. {response.reason}')
+            raise APIServerException(f"{status} Server Error.",
                                      status_code=status,
                                      reason=response.reason)
 
         # Catch anything unexpected
-        py_jama_rest_client_logger.error('{} error. {}'.format(status, response.reason))
-        raise APIException("{} error".format(status),
+        py_jama_rest_client_logger.error(f'{status} error. {response.reason}')
+        raise APIException(f"{status} error",
                            status_code=status,
                            reason=response.reason)
 
