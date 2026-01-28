@@ -113,7 +113,7 @@ class JamaClient:
         Returns: a dictionary object representing the baseline
 
         """
-        resource_path = 'baselines/' + str(baseline_id)
+        resource_path = f'baselines/{baseline_id}'
         try:
             response = self.__core.get(resource_path)
         except CoreException as err:
@@ -130,7 +130,7 @@ class JamaClient:
             allowed_results_per_page: Number of results per page
         Returns: A list of versioned items belonging to the baseline
         """
-        resource_path = 'baselines/' + str(baseline_id) + '/versioneditems'
+        resource_path = f'baselines/{baseline_id}/versioneditems'
         baseline_items = self.__get_all(resource_path,  allowed_results_per_page=allowed_results_per_page)
         return baseline_items
 
@@ -155,7 +155,7 @@ class JamaClient:
             A List of items that match the filter.
 
         """
-        resource_path = 'filters/' + str(filter_id) + '/results'
+        resource_path = f'filters/{filter_id}/results'
         params = None
         if project_id is not None:
             params = {'project': str(project_id)}
@@ -186,7 +186,7 @@ class JamaClient:
         Returns: a dictonary object representing the item
 
         """
-        resource_path = 'items/' + str(item_id)
+        resource_path = f'items/{item_id}'
         try:
             response = self.__core.get(resource_path)
         except CoreException as err:
@@ -205,7 +205,7 @@ class JamaClient:
             A JSON object with the lock information for the item with the specified ID.
 
         """
-        resource_path = 'items/' + str(item_id) + '/lock'
+        resource_path = f'items/{item_id}/lock'
         try:
             response = self.__core.get(resource_path)
         except CoreException as err:
@@ -228,7 +228,7 @@ class JamaClient:
         body = {
             "locked": locked,
         }
-        resource_path = 'items/' + str(item_id) + '/lock'
+        resource_path = f'items/{item_id}/lock'
         headers = {'content-type': 'application/json'}
         try:
             response = self.__core.put(resource_path, data=json.dumps(body), headers=headers)
@@ -248,7 +248,7 @@ class JamaClient:
         Returns: a dictionary object representing the item's tags
 
         """
-        resource_path = 'items/' + str(item_id) + '/tags'
+        resource_path = f'items/{item_id}/tags'
         item_tags = self.__get_all(resource_path,  allowed_results_per_page=allowed_results_per_page)
         return item_tags
 
@@ -261,7 +261,7 @@ class JamaClient:
         Returns: a dictonary object representing the attachment
 
         """
-        resource_path = 'attachments/' + str(attachment_id)
+        resource_path = f'attachments/{attachment_id}'
         try:
             response = self.__core.get(resource_path)
         except CoreException as err:
@@ -297,7 +297,7 @@ class JamaClient:
         Returns: A dictionary object representing a rule set and its associated rules
 
         """
-        resource_path = 'relationshiprulesets/' + str(id)
+        resource_path = f'relationshiprulesets/{id}'
         response = self.__core.get(resource_path)
         JamaClient.__handle_response_status(response)
         return response.json()['data']
@@ -309,7 +309,7 @@ class JamaClient:
         Returns: An array of the dictionary objects representing the projects with a given rule set assigned
 
         """
-        resource_path = 'relationshiprulesets/' + str(id) + '/projects'
+        resource_path = f'relationshiprulesets/{id}/projects'
         projects = self.__get_all(resource_path)
         return projects
 
@@ -337,7 +337,7 @@ class JamaClient:
         Returns: JSON object
 
         """
-        resource_path = 'relationshiptypes/' + str(relationship_type_id)
+        resource_path = f'relationshiptypes/{relationship_type_id}'
         try:
             response = self.__core.get(resource_path)
         except CoreException as err:
@@ -370,7 +370,7 @@ class JamaClient:
         Returns: JSON object
 
         """
-        resource_path = 'itemtypes/' + str(item_type_id)
+        resource_path = f'itemtypes/{item_type_id}'
         try:
             response = self.__core.get(resource_path)
         except CoreException as err:
@@ -391,7 +391,7 @@ class JamaClient:
         specified item.
 
         """
-        resource_path = 'items/' + str(item_id) + '/synceditems'
+        resource_path = f'items/{item_id}/synceditems'
         synced_items = self.__get_all(resource_path,  allowed_results_per_page=allowed_results_per_page)
         return synced_items
 
@@ -406,7 +406,7 @@ class JamaClient:
         Returns: The response JSON from the API which contains a single field 'inSync' with a boolean value.
 
         """
-        resource_path = 'items/' + str(item_id) + '/synceditems/' + str(synced_item_id) + '/syncstatus'
+        resource_path = f'items/{item_id}/synceditems/{synced_item_id}/syncstatus'
         try:
             response = self.__core.get(resource_path)
         except CoreException as err:
@@ -424,7 +424,7 @@ class JamaClient:
 
         Returns: JSON array with all versions for the item
         """
-        resource_path = 'items/' + str(item_id) + '/versions'
+        resource_path = f'items/{item_id}/versions'
         versions = self.__get_all(resource_path)
         return versions
 
@@ -438,7 +438,7 @@ class JamaClient:
 
         Returns: a dictionary object representing the numbered version
         """
-        resource_path = 'items/' + str(item_id) + '/versions/' + str(version_num)
+        resource_path = f'items/{item_id}/versions/{version_num}'
         try:
             response = self.__core.get(resource_path)
         except CoreException as err:
@@ -457,7 +457,7 @@ class JamaClient:
 
         Returns: a dictionary object representing the versioned item
         """
-        resource_path = 'items/' + str(item_id) + '/versions/' + str(version_num) + '/versioneditem'
+        resource_path = f'items/{item_id}/versions/{version_num}/versioneditem'
         try:
             response = self.__core.get(resource_path)
         except CoreException as err:
@@ -476,7 +476,7 @@ class JamaClient:
 
         Returns: JSON array with all versions for the item
         """
-        resource_path = 'items/' + str(item_id) + '/versions'
+        resource_path = f'items/{item_id}/versions'
         versions = self.__get_all(resource_path,  allowed_results_per_page=allowed_results_per_page)
         return versions
 
@@ -490,7 +490,7 @@ class JamaClient:
 
         Returns: a dictionary object representing the numbered version
         """
-        resource_path = 'items/' + str(item_id) + '/versions/' + str(version_num)
+        resource_path = f'items/{item_id}/versions/{version_num}'
         response = self.__core.get(resource_path)
         JamaClient.__handle_response_status(response)
         return response.json()['data']
@@ -505,7 +505,7 @@ class JamaClient:
 
         Returns: a dictionary object representing the versioned item
         """
-        resource_path = 'items/' + str(item_id) + '/versions/' + str(version_num) + '/versioneditem'
+        resource_path = f'items/{item_id}/versions/{version_num}/versioneditem'
         response = self.__core.get(resource_path)
         JamaClient.__handle_response_status(response)
         return response.json()['data']
@@ -534,7 +534,7 @@ class JamaClient:
         Returns: a dictionary object representing the picklist.
 
         """
-        resource_path = 'picklists/' + str(pick_list_id)
+        resource_path = f'picklists/{pick_list_id}'
         try:
             response = self.__core.get(resource_path)
         except CoreException as err:
@@ -553,7 +553,7 @@ class JamaClient:
         Returns: an array of dictionary objects that represent the picklist options.
 
         """
-        resource_path = 'picklists/' + str(pick_list_id) + '/options'
+        resource_path = f'picklists/{pick_list_id}/options'
         pick_list_options = self.__get_all(resource_path,  allowed_results_per_page=allowed_results_per_page)
         return pick_list_options
 
@@ -566,7 +566,7 @@ class JamaClient:
         Returns: A dictonary object representing the picklist option.
 
         """
-        resource_path = 'picklistoptions/' + str(pick_list_option_id)
+        resource_path = f'picklistoptions/{pick_list_option_id}'
         try:
             response = self.__core.get(resource_path)
         except CoreException as err:
@@ -602,7 +602,7 @@ class JamaClient:
         Returns: a dictionary object that represents a relationship
 
         """
-        resource_path = 'relationships/' + str(relationship_id)
+        resource_path = f'relationships/{relationship_id}'
         try:
             response = self.__core.get(resource_path)
         except CoreException as err:
@@ -683,7 +683,7 @@ class JamaClient:
         Returns: a dictonary object representing the abstract item
 
         """
-        resource_path = 'abstractitems/' + str(item_id)
+        resource_path = f'abstractitems/{item_id}'
         try:
             response = self.__core.get(resource_path)
         except CoreException as err:
@@ -701,7 +701,7 @@ class JamaClient:
 
         Returns: JSON array with all versions for the item
         """
-        resource_path = 'abstractitems/' + str(item_id) + '/versions'
+        resource_path = f'abstractitems/{item_id}/versions'
         versions = self.__get_all(resource_path)
         return versions
 
@@ -715,7 +715,7 @@ class JamaClient:
 
         Returns: a dictionary object representing the numbered version
         """
-        resource_path = 'abstractitems/' + str(item_id) + '/versions/' + str(version_num)
+        resource_path = f'abstractitems/{item_id}/versions/{version_num}'
         try:
             response = self.__core.get(resource_path)
         except CoreException as err:
@@ -734,7 +734,7 @@ class JamaClient:
 
         Returns: a dictionary object representing the versioned item
         """
-        resource_path = 'abstractitems/' + str(item_id) + '/versions/' + str(version_num) + '/versioneditem'
+        resource_path = f'abstractitems/{item_id}/versions/{version_num}/versioneditem'
         try:
             response = self.__core.get(resource_path)
         except CoreException as err:
@@ -753,14 +753,14 @@ class JamaClient:
 
         Returns: a List of Objects that represent the children of the item passed in.
         """
-        resource_path = 'items/' + str(item_id) + '/children'
+        resource_path = f'items/{item_id}/children'
         child_items = self.__get_all(resource_path,  allowed_results_per_page=allowed_results_per_page)
         return child_items
 
     def get_testruns(self, test_cycle_id, allowed_results_per_page=__allowed_results_per_page):
         """This method will return all test runs associated with the specified test cycle.  Test runs will be returned
         as a list of json objects."""
-        resource_path = 'testcycles/' + str(test_cycle_id) + '/testruns'
+        resource_path = f'testcycles/{test_cycle_id}/testruns'
         testrun_data = self.__get_all(resource_path,  allowed_results_per_page=allowed_results_per_page)
         return testrun_data
 
@@ -774,7 +774,7 @@ class JamaClient:
         Returns: an array of dictionary objects that represent the upstream relationships for the item.
 
         """
-        resource_path = 'items/' + str(item_id) + '/upstreamrelationships'
+        resource_path = f'items/{item_id}/upstreamrelationships'
         return self.__get_all(resource_path,  allowed_results_per_page=allowed_results_per_page)
 
     def get_items_downstream_related(self, item_id, allowed_results_per_page=__allowed_results_per_page):
@@ -788,7 +788,7 @@ class JamaClient:
         Returns: an array of dictionary objects that represent the downstream related items for the specified item.
 
         """
-        resource_path = 'items/' + str(item_id) + '/downstreamrelated'
+        resource_path = f'items/{item_id}/downstreamrelated'
         return self.__get_all(resource_path,  allowed_results_per_page=allowed_results_per_page)
 
     def get_items_downstream_relationships(self, item_id, allowed_results_per_page=__allowed_results_per_page):
@@ -801,7 +801,7 @@ class JamaClient:
         Returns: an array of dictionary objects that represent the downstream relationships for the item.
 
         """
-        resource_path = 'items/' + str(item_id) + '/downstreamrelationships'
+        resource_path = f'items/{item_id}/downstreamrelationships'
         return self.__get_all(resource_path, allowed_results_per_page=allowed_results_per_page)
 
     def get_items_upstream_related(self, item_id):
@@ -814,7 +814,7 @@ class JamaClient:
         Returns: an array of dictionary objects that represent the upstream related items for the specified item.
 
          """
-        resource_path = 'items/' + str(item_id) + '/upstreamrelated'
+        resource_path = f'items/{item_id}/upstreamrelated'
         return self.__get_all(resource_path)
 
     def get_item_workflow_transitions(self, item_id):
@@ -828,7 +828,7 @@ class JamaClient:
         Returns: an array of dictionary objects that represent the workflow transitions for the item.
 
         """
-        resource_path = 'items/' + str(item_id) + '/workflowtransitionoptions'
+        resource_path = f'items/{item_id}/workflowtransitionoptions'
         return self.__get_all(resource_path)
 
     def get_tags(self, project, allowed_results_per_page=__allowed_results_per_page):
@@ -858,7 +858,7 @@ class JamaClient:
             A List of items that match the tag.
 
         """
-        resource_path = 'tags/' + str(tag_id) + '/items'
+        resource_path = f'tags/{tag_id}/items'
         params = None
         tag_results = self.__get_all(resource_path, params=params, allowed_results_per_page=allowed_results_per_page)
         return tag_results
@@ -887,7 +887,7 @@ class JamaClient:
         Returns: JSON obect
 
         """
-        resource_path = 'users/' + str(user_id)
+        resource_path = f'users/{user_id}'
         try:
             response = self.__core.get(resource_path)
         except CoreException as err:
@@ -920,7 +920,7 @@ class JamaClient:
         Returns: a dictionary object that represents the test cycle
 
         """
-        resource_path = 'testcycles/' + str(test_cycle_id)
+        resource_path = f'testcycles/{test_cycle_id}'
         try:
             response = self.__core.get(resource_path)
         except CoreException as err:
@@ -938,7 +938,27 @@ class JamaClient:
 
         Returns: The success status code.
         """
-        resource_path = 'items/' + str(item_id)
+        resource_path = f'items/{item_id}'
+        try:
+            response = self.__core.delete(resource_path)
+        except CoreException as err:
+            py_jama_rest_client_logger.error(err)
+            raise APIException(str(err))
+        JamaClient.__handle_response_status(response)
+        return response.status_code
+
+
+    def delete_tag_from_item(self, item_id, tag_id):
+        """
+        This method will delete a tag from an item in Jama Connect.
+
+        Args:
+            item_id: The jama connect API ID of the item to be deleted
+            tag_id: The jama connect API ID of the tag to be deleted
+
+        Returns: The success status code.
+        """
+        resource_path = f'items/{item_id}/tags/{tag_id}'
         try:
             response = self.__core.delete(resource_path)
         except CoreException as err:
@@ -957,7 +977,7 @@ class JamaClient:
         Returns: The success status code.
 
         """
-        resource_path = 'relationships/' + str(relationship_id)
+        resource_path = f'relationships/{relationship_id}'
         try:
             response = self.__core.delete(resource_path)
         except CoreException as err:
@@ -983,7 +1003,7 @@ class JamaClient:
         Returns: The response status code
 
         """
-        resource_path = 'items/' + str(item_id)
+        resource_path = f'items/{item_id}'
         headers = {'Content-Type': 'application/json',
                    'Accept': 'application/json'
                    }
@@ -1082,7 +1102,7 @@ class JamaClient:
         Returns:
             (int): Returns the integer id for the newly created testcycle, or None if something went terribly wrong.
         """
-        resource_path = 'testplans/' + str(testplan_id) + '/testcycles'
+        resource_path = f'testplans/{testplan_id}/testcycles'
         headers = {'content-type': 'application/json'}
         fields = {
             'name': testcycle_name,
@@ -1159,7 +1179,7 @@ class JamaClient:
         body = {
             "tag": tag_id
         }
-        resource_path = 'items/' + str(item_id) + '/tags'
+        resource_path = f'items/{item_id}/tags'
         headers = {'content-type': 'application/json'}
         try:
             response = self.__core.post(resource_path, data=json.dumps(body), headers=headers)
@@ -1183,7 +1203,7 @@ class JamaClient:
             'item': source_item
         }
 
-        resource_path = 'items/' + str(pool_item) + '/synceditems'
+        resource_path = f'items/{pool_item}/synceditems'
         headers = {'content-type': 'application/json'}
         try:
             response = self.__core.post(resource_path, data=json.dumps(body), headers=headers)
@@ -1236,7 +1256,7 @@ class JamaClient:
         }
         if relationship_type is not None:
             body['relationshipType'] = relationship_type
-        resource_path = 'relationships/{}'.format(relationship_id)
+        resource_path = f'relationships/{relationship_id}'
         headers = {'content-type': 'application/json'}
         try:
             response = self.__core.put(resource_path, data=json.dumps(body), headers=headers)
@@ -1253,7 +1273,7 @@ class JamaClient:
         :return: 201 if successful / the response status of the post operation
         """
         body = {"attachment": attachment_id}
-        resource_path = 'items/' + str(item_id) + '/attachments'
+        resource_path = f'items/{item_id}/attachments'
         headers = {'content-type': 'application/json'}
         try:
             response = self.__core.post(resource_path, data=json.dumps(body), headers=headers)
@@ -1278,7 +1298,7 @@ class JamaClient:
             }
         }
 
-        resource_path = 'projects/' + str(project_id) + '/attachments'
+        resource_path = f'projects/{project_id}/attachments'
         headers = {'content-type': 'application/json'}
         try:
             response = self.__core.post(resource_path, data=json.dumps(body), headers=headers)
@@ -1308,7 +1328,7 @@ class JamaClient:
             },
             "fields": fields
         }
-        resource_path = 'items/' + str(item_id)
+        resource_path = f'items/{item_id}'
         headers = {'content-type': 'application/json'}
         try:
             response = self.__core.put(resource_path, data=json.dumps(body), headers=headers)
@@ -1324,7 +1344,7 @@ class JamaClient:
         :param file_path: the file path of the file to be uploaded
         :return: returns the status code of the call
         """
-        resource_path = 'attachments/' + str(attachment_id) + '/file'
+        resource_path = f'attachments/{attachment_id}/file'
         with open(file_path, 'rb') as f:
             files = {'file': f}
             try:
@@ -1364,7 +1384,7 @@ class JamaClient:
             'title': title,
             'location': location
         }
-        resource_path = 'users/' + str(user_id)
+        resource_path = f'users/{user_id}'
         headers = {'content-type': 'application/json'}
         try:
             response = self.__core.put(resource_path, data=json.dumps(body), headers=headers)
@@ -1387,7 +1407,7 @@ class JamaClient:
         body = {
             'active': is_active
         }
-        resource_path = 'users/' + str(user_id) + '/active'
+        resource_path = f'users/{user_id}/active'
         headers = {'content-type': 'application/json'}
         try:
             response = self.__core.put(resource_path, data=json.dumps(body), headers=headers)
@@ -1398,7 +1418,7 @@ class JamaClient:
 
     def put_test_run(self, test_run_id, data=None):
         """ This method will post a test run to Jama through the API"""
-        resource_path = 'testruns/' + str(test_run_id)
+        resource_path = f'testruns/{test_run_id}'
         headers = {'content-type': 'application/json'}
         try:
             response = self.__core.put(resource_path, data=data, headers=headers)
