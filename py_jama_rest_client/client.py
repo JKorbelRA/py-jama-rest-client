@@ -900,7 +900,7 @@ class JamaClient:
         JamaClient.__handle_response_status(response)
         return response.status_code
 
-    def delete_relationships(self, relationship_id):
+    def delete_relationship(self, relationship_id):
         """
         Deletes a relationship with the specified relationship ID
 
